@@ -1,7 +1,6 @@
 ---
 import { projectData } from '../../data/project';
 import { footerQuickLinks } from '../../data/navigation';
-import { conceptStudio } from '../../data/conceptDesign';
 
 const promoter = projectData.promoter;
 const hasOffice = Boolean(promoter.address.line1);
@@ -68,8 +67,7 @@ const hasOffice = Boolean(promoter.address.line1);
           </p>
           <p class="footer-contact">
             {promoter.phones.map((ph) => <>Office <a href={`tel:+91${ph.replace(/\s/g, '')}`}>{ph}</a><br /></>)}
-            {promoter.email && <a href={`mailto:${promoter.email}`}>{promoter.email}</a>}<br />
-            <a href={`mailto:${conceptStudio.email}`}>{conceptStudio.email}</a>
+            {promoter.email && <a href={`mailto:${promoter.email}`}>{promoter.email}</a>}
           </p>
         </div>
       )}
@@ -77,7 +75,7 @@ const hasOffice = Boolean(promoter.address.line1);
       <div class="footer-col">
         <h3 class="footer-col__title">Direct Booking Desk</h3>
         <ul class="footer-reps">
-          {projectData.bookingContacts.map((c) => (
+          {projectData.bookingContacts.filter((c) => c.name !== 'Sampath Shetty').map((c) => (
             <li>
               <span>{c.name}</span>
               <a href={`tel:${c.phone}`}>{c.displayPhone}</a>

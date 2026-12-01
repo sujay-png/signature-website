@@ -40,6 +40,7 @@ export interface ProjectDetails {
     whatsappUrl: string;
   }[];
   overviewText: string;
+  reraNumber: string;
 }
 
 export const projectData: ProjectDetails = {
@@ -93,5 +94,6 @@ export const projectData: ProjectDetails = {
       whatsappUrl: "https://wa.me/917022278352?text=Hello%20Sampath,%20I%20am%20interested%20in%20Lotus%20Signature%20residences%20at%20Bendoorwell,%20Mangaluru."
     }
   ],
+  reraNumber: "PRM/KA/RERA/1257/334/PR/240226/008483",
   overviewText: "Imagine your loved ones living in aesthetically built premium surroundings at a sought-after location in the heart of the city. Places of importance in the vicinity. All your favourite places accessible within a few minutes via multiple modes of transport. You get to embrace the city life like no other. An opportunity like this, presents itself rarely. We invite you to make your mark at Lotus Signature, Bendoorwell. A mixed-use project with premium residences for an upscale living, at a location like no other."
 };
