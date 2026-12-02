@@ -67,6 +67,7 @@ const units = [
       { href: '#configurations', label: 'Configurations' },
       { href: '#floor-plans', label: 'Floor Plans' },
       { href: '#specifications', label: 'Specifications' },
+      { href: '#project-contacts', label: 'Project Contacts' },
     ]}
   />
 
@@ -169,6 +170,32 @@ const units = [
 
   <ProjectSpecifications />
 
+  <!-- Lotus Signature project contacts: Javid Nadeem + Sampath Shetty -->
+  <section class="section tone-paper" id="project-contacts">
+    <div class="wrap">
+      <SectionHeading
+        eyebrow="Lotus Signature project contacts"
+        title="Speak With The Lotus Signature Booking Desk."
+        description="For unit availability, site walkthroughs in Bendoorwell, and technical documents, contact our Lotus Signature booking team directly."
+      />
+      <p class="rera">Karnataka RERA Registration No. <span class="num">{projectData.reraNumber}</span></p>
+      <ul class="pcontacts">
+        {projectData.bookingContacts.map((c) => (
+          <li class="pcontact">
+            <div>
+              <h3 class="pcontact__name">{c.name}</h3>
+              <span class="pcontact__role">Booking Contact, Lotus Signature</span>
+            </div>
+            <div class="pcontact__actions">
+              <a href={`tel:${c.phone}`} class="pcontact__phone num" title={`Call ${c.name}`}>{c.displayPhone}</a>
+              <a href={c.whatsappUrl} target="_blank" rel="noopener noreferrer" class="btn btn--wa btn--sm" title={`WhatsApp ${c.name}`}>WhatsApp</a>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
   <CTASection
     eyebrow="Make your mark"
     title="Your Signature Residence in Bendoorwell."
@@ -176,13 +203,20 @@ const units = [
     primaryCtaText="Register Your Enquiry"
     primaryCtaLink="/contact"
     secondaryCtaText="Contact Booking Desk"
-    secondaryCtaLink="/contact#booking-contacts"
+    secondaryCtaLink="#project-contacts"
   />
 </PageLayout>
 
 <style>
   .rera { font-size: var(--fs-sm); color: var(--slate); margin: -0.5rem 0 1.75rem; overflow-wrap: anywhere; }
   .rera .num { color: var(--graphite); font-weight: 450; }
+  .pcontacts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(1.5rem, 4vw, 3rem); border-top: 1px solid var(--rule); }
+  .pcontact { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; padding: 1.25rem 0; border-bottom: 1px solid var(--rule); }
+  .pcontact__name { font-size: 1.25rem; }
+  .pcontact__role { font-size: var(--fs-xs); color: var(--slate); }
+  .pcontact__actions { display: flex; align-items: center; gap: 1.25rem; }
+  .pcontact__phone { font-weight: 450; }
+  .pcontact__phone:hover { color: var(--lotus); }
   .factsheet { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--rule); }
   .factsheet__item { padding: 1.75rem 2rem 2rem 0; border-bottom: 1px solid var(--rule); }
   .factsheet__item:not(:nth-child(3n + 1)) { padding-left: 2rem; border-left: 1px solid var(--rule); }
@@ -226,7 +260,7 @@ const units = [
     .factsheet__item:nth-child(even) { padding-left: 1.5rem; border-left: 1px solid var(--rule); }
   }
   @media (max-width: 640px) {
-    .units, .factsheet { grid-template-columns: 1fr; }
+    .units, .factsheet, .pcontacts { grid-template-columns: 1fr; }
     .factsheet__item:nth-child(even) { padding-left: 0; border-left: 0; }
   }
 </style>

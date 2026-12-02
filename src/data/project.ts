@@ -1,3 +1,10 @@
+export interface BookingContact {
+  name: string;
+  phone: string;
+  displayPhone: string;
+  whatsappUrl: string;
+}
+
 export interface ProjectDetails {
   name: string;
   tagline: string;
@@ -33,12 +40,8 @@ export interface ProjectDetails {
     configurations: string[];
     elevator: string;
   };
-  bookingContacts: {
-    name: string;
-    phone: string;
-    displayPhone: string;
-    whatsappUrl: string;
-  }[];
+  /** Lotus Signature project contacts (Javid Nadeem + Sampath Shetty). */
+  bookingContacts: BookingContact[];
   overviewText: string;
   reraNumber: string;
 }
@@ -96,4 +99,24 @@ export const projectData: ProjectDetails = {
   ],
   reraNumber: "PRM/KA/RERA/1257/334/PR/240226/008483",
   overviewText: "Imagine your loved ones living in aesthetically built premium surroundings at a sought-after location in the heart of the city. Places of importance in the vicinity. All your favourite places accessible within a few minutes via multiple modes of transport. You get to embrace the city life like no other. An opportunity like this, presents itself rarely. We invite you to make your mark at Lotus Signature, Bendoorwell. A mixed-use project with premium residences for an upscale living, at a location like no other."
+};
+
+// ---------------------------------------------------------------------------
+// Contact rules (client brief):
+// - Main / general contact sections: Signature Properties office phone + email only
+//   (projectData.promoter.phones / projectData.promoter.email).
+// - Lotus Signature project: Javid Nadeem AND Sampath Shetty (projectData.bookingContacts).
+// - All other projects & Upcoming Projects: Javid Nadeem only (primaryContact).
+// - Footer: no Sampath Shetty.
+// ---------------------------------------------------------------------------
+export const primaryContact: BookingContact = projectData.bookingContacts[0];
+
+/** Contacts shown for "all other projects" and the Upcoming Projects section. */
+export const otherProjectContacts: BookingContact[] = [primaryContact];
+export const upcomingProjectContacts: BookingContact[] = [primaryContact];
+
+/** Official Signature Properties office phone in tel: and display form. */
+export const officePhone = {
+  tel: `+91${projectData.promoter.phones[0].replace(/\s/g, '')}`,
+  display: `+91 ${projectData.promoter.phones[0]}`,
 };

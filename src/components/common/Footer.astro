@@ -1,5 +1,5 @@
 ---
-import { projectData } from '../../data/project';
+import { projectData, primaryContact } from '../../data/project';
 import { footerQuickLinks } from '../../data/navigation';
 
 const promoter = projectData.promoter;
@@ -75,7 +75,7 @@ const hasOffice = Boolean(promoter.address.line1);
       <div class="footer-col">
         <h3 class="footer-col__title">Direct Booking Desk</h3>
         <ul class="footer-reps">
-          {projectData.bookingContacts.filter((c) => c.name !== 'Sampath Shetty').map((c) => (
+          {[primaryContact].map((c) => (
             <li>
               <span>{c.name}</span>
               <a href={`tel:${c.phone}`}>{c.displayPhone}</a>
