@@ -45,6 +45,7 @@ const principles = [
     ]}
     nav={[
       { href: '#promoter', label: 'Promoter Profile' },
+      { href: '#founder', label: 'Our Founder' },
       { href: '#quality', label: 'Quality Creed' },
       { href: '#vision', label: 'The Vision' },
       { href: '#philosophy', label: 'Philosophy' },
@@ -77,6 +78,34 @@ const principles = [
             {promoter.address.full && <p class="promoter__addr">{promoter.address.full}</p>}
           </div>
         </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- Founder -->
+  <section class="section tone-mist" id="founder">
+    <div class="wrap grid-12 founder">
+      <div class="frame founder__media">
+        <img src="/images/team/javid-nadeem-puthubava.webp" alt="Javid Nadeem Puthubava, Founder & Managing Director of Signature Properties" width="612" height="765" loading="lazy" decoding="async" />
+      </div>
+      <div class="founder__text">
+        <p class="kicker">Founder &amp; Managing Director</p>
+        <h2 class="title">Javid Nadeem Puthubava</h2>
+        <p class="founder__lead">
+          With over 14 years of experience in the construction and architectural industry, Javid Nadeem Puthubava brings together technical expertise, creative vision and strong leadership.
+        </p>
+        <p>
+          He began his professional career with Alva and Associates, where he served as the Head of the Drawing Department and Project Manager, gaining valuable experience in architectural design, drawing coordination, construction planning and project execution.
+        </p>
+        <p>
+          His expertise spans building construction, architectural design, project management and consultancy. With a strong understanding of both design and execution, he ensures that every project is approached with careful planning and attention to detail.
+        </p>
+        <p>
+          Driven by his passion for architecture and construction, he established his own venture 2½ years ago and has since been leading Signature Properties and Concept Design.
+        </p>
+        <p>
+          His vision is to create thoughtfully designed, functional and lasting spaces through quality construction, innovation and a commitment to excellence.
+        </p>
       </div>
     </div>
   </section>
@@ -184,6 +213,13 @@ const principles = [
   .promoter__motto { font-style: italic; color: var(--lotus); margin: 0.2rem 0 0.75rem; }
   .promoter__addr { font-size: var(--fs-sm); color: var(--slate); }
 
+  .founder { row-gap: 2.5rem; align-items: center; }
+  .founder__media { grid-column: 1 / span 5; aspect-ratio: 4 / 5; }
+  .founder__text { grid-column: 7 / span 6; }
+  .founder__text .title { margin-bottom: 1.5rem; }
+  .founder__text p:not(.kicker, .founder__lead) { color: var(--slate); }
+  .founder__lead { font-size: var(--fs-md); font-weight: 340; }
+
   .principles { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--graphite); }
   .principles li { padding: 2rem 2rem 0 0; }
   .principles li + li { padding-left: 2rem; border-left: 1px solid var(--rule); }
@@ -201,6 +237,8 @@ const principles = [
   .split__facts { margin-top: 2rem; }
 
   @media (max-width: 960px) {
+    .founder__media, .founder__text { grid-column: 1 / -1; }
+    .founder__media { width: 100%; max-width: 460px; }
     .promoter__text, .promoter__card, .split__media, .split__text,
     .split--reverse .split__text, .split--reverse .split__media { grid-column: 1 / -1; }
     .split--reverse .split__media { order: -1; }

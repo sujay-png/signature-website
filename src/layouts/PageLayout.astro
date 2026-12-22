@@ -9,6 +9,7 @@ interface Props {
   image?: string;
   currentPath?: string;
   schemaType?: string;
+  structuredData?: boolean;
 }
 
 const {
@@ -17,6 +18,7 @@ const {
   image,
   currentPath = Astro.url.pathname,
   schemaType,
+  structuredData,
 } = Astro.props;
 ---
 
@@ -26,6 +28,7 @@ const {
   image={image}
   currentPath={currentPath}
   schemaType={schemaType}
+  structuredData={structuredData}
 >
   <Header currentPath={currentPath} />
   <main id="main-content">

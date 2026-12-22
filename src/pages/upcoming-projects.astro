@@ -1,0 +1,85 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import SectionHeading from '../components/ui/SectionHeading.astro';
+import { projectData, upcomingProjectContacts } from '../data/project';
+import { upcomingProjects } from '../data/upcomingProjects';
+
+const whatsappUrl = (phone: string, contact: string, project: string, location: string) =>
+  `https://wa.me/${phone.replace(/\D/g, '')}?text=${encodeURIComponent(
+    `Hello ${contact.split(' ')[0]}, I would like to know more about ${project} at ${location}.`
+  )}`;
+---
+
+<PageLayout
+  title="Upcoming Projects | Signature Properties, Mangaluru"
+  description="Upcoming projects from Signature Properties, including Signature Ora at Subhash Nagar, Mangaluru."
+  image={upcomingProjects[0]?.image.src}
+  currentPath="/upcoming-projects"
+  structuredData={false}
+>
+  <section class="banner upcoming">
+    <div class="wrap">
+      <nav aria-label="Breadcrumb">
+        <ol class="crumbs">
+          <li><a href="/">Home</a></li>
+          <li aria-current="page">Upcoming Projects</li>
+        </ol>
+      </nav>
+
+      <SectionHeading as="h1" class="upcoming__head" eyebrow={projectData.promoter.name} title="Upcoming Projects." />
+
+      {upcomingProjects.map((p, i) => (
+        <article class="up" id={p.id}>
+          <figure>
+            <div
+              class="frame zoomable"
+              style={`aspect-ratio: ${p.image.width} / ${p.image.height}`}
+              data-lightbox="true"
+              data-lightbox-src={p.image.src}
+              data-lightbox-caption={`${p.name}, ${p.location}`}
+            >
+              <img src={p.image.src} alt={p.image.alt} width={p.image.width} height={p.image.height} loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : undefined} decoding="async" />
+            </div>
+            <figcaption>Architectural visualisation</figcaption>
+          </figure>
+
+          <div class="up__body">
+            <div>
+              <p class="kicker">Upcoming project</p>
+              <h2 class="title">{p.name}</h2>
+              <p class="lead up__loc">{p.location}</p>
+              {p.reraNumber && <p class="up__rera">Karnataka RERA Registration No. {p.reraNumber}</p>}
+            </div>
+            <ul class="up__contacts">
+              {upcomingProjectContacts.map((c) => (
+                <li>
+                  <span class="up__label">Project contact</span>
+                  <span class="up__name">{c.name}</span>
+                  <div class="actions">
+                    <a href={`tel:${c.phone}`} class="btn">Call {c.displayPhone}</a>
+                    <a href={whatsappUrl(c.phone, c.name, p.name, p.location)} target="_blank" rel="noopener noreferrer" class="btn btn--wa">WhatsApp</a>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+</PageLayout>
+
+<style>
+  .upcoming { padding-bottom: var(--section); }
+  .upcoming :global(.upcoming__head) { margin-block: clamp(1.5rem, 3vw, 2.5rem); }
+  .up + .up { margin-top: var(--section); }
+  .up__body {
+    display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap;
+    gap: 2.5rem; margin-top: clamp(1.75rem, 3.5vw, 3rem);
+  }
+  .up__loc { margin-top: 0.75rem; }
+  .up__rera { font-size: var(--fs-sm); color: var(--slate); overflow-wrap: anywhere; }
+  .up__label { display: block; font-size: var(--fs-xs); color: var(--slate); }
+  .up__name { display: block; font-family: var(--font-display); font-size: 1.35rem; margin-bottom: 1rem; }
+  @media (max-width: 560px) { .up__contacts { width: 100%; } }
+</style>

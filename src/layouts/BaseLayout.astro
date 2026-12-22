@@ -7,6 +7,8 @@ interface Props {
   image?: string;
   currentPath?: string;
   schemaType?: string;
+  /** Set to false on pages that are not about Lotus Signature. */
+  structuredData?: boolean;
 }
 
 const {
@@ -15,6 +17,7 @@ const {
   image = "/images/hero/hero-exterior.webp",
   currentPath = "/",
   schemaType = "ApartmentComplex",
+  structuredData = true,
 } = Astro.props;
 
 const canonicalURL = new URL(currentPath, Astro.site || "https://lotussignature.com");
@@ -101,7 +104,7 @@ const jsonLd = {
     <meta property="twitter:image" content={ogImageURL} />
 
     <!-- Structured Data -->
-    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    {structuredData && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
   </head>
   <body>
     <a href="#main-content" class="skip-link">Skip to content</a>
